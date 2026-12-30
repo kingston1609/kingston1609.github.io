@@ -38,56 +38,121 @@ const NET = (full = true) => `<svg viewBox="0 0 560 430" class="net" role="img" 
 <text x="350" y="52" class="b s">Router R1</text>${full ? `<text x="350" y="72" class="s">10.1 and 20.1</text>` : ""}<text x="368" y="225" class="b s">Switch S1</text>${full ? `<text x="292" y="152" class="s">Trunk</text>` : ""}
 ${PC(110, 336, "PC-A", full ? "192.168.10.10" : "", "10", "#ffcf3f")}${PC(450, 336, "PC-B", full ? "192.168.20.10" : "", "20", "#ff9ec4")}
 <circle r="13" class="pk" id="pk" style="transform:translate(110px,336px)" opacity="0"/></svg>`;
-const MOL = `<svg viewBox="0 0 320 260" role="img" aria-label="A water molecule"><path d="M160 105 78 178M160 105l82 73" stroke="var(--ink)" stroke-width="12"/><circle cx="160" cy="100" r="62" fill="#ff5a4d" stroke="var(--ink)" stroke-width="3"/><path d="M118 82a46 46 0 0 1 34-28" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="74" cy="184" r="40" fill="#fff" stroke="var(--ink)" stroke-width="3"/><circle cx="246" cy="184" r="40" fill="#fff" stroke="var(--ink)" stroke-width="3"/><g font-family="Outfit,sans-serif" font-weight="600" text-anchor="middle" fill="#1b1820"><text x="160" y="115" font-size="42">O</text><text x="74" y="195" font-size="31">H</text><text x="246" y="195" font-size="31">H</text></g></svg>`;
+const MOL = `<svg viewBox="0 0 320 260" role="img" aria-label="A water molecule"><path d="M160 105 78 178M160 105l82 73" stroke="var(--ink)" stroke-width="12"/><circle cx="160" cy="100" r="62" fill="#ff5a4d" stroke="var(--ink)" stroke-width="3"/><path d="M118 82a46 46 0 0 1 34-28" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="74" cy="184" r="40" fill="#fff" stroke="var(--ink)" stroke-width="3"/><circle cx="246" cy="184" r="40" fill="#fff" stroke="var(--ink)" stroke-width="3"/><g font-family="Barlow Condensed,sans-serif" font-weight="600" text-anchor="middle" fill="#1b1820"><text x="160" y="115" font-size="42">O</text><text x="74" y="195" font-size="31">H</text><text x="246" y="195" font-size="31">H</text></g></svg>`;
 const ARC = `<svg viewBox="0 0 320 220" role="img" aria-label="The curved path of a thrown ball"><path d="M20 190h284M20 190V20" stroke="var(--ink)" stroke-width="3"/><path d="M20 190Q155-90 290 190" fill="none" stroke="var(--blue)" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"/><circle cx="155" cy="50" r="16" fill="#ff5a4d" stroke="var(--ink)" stroke-width="3"/><path d="M175 50h46m-12-9 12 9-12 9" stroke="var(--ink)" stroke-width="3" fill="none"/></svg>`;
 const ART = {
   deck: `<img src="img/deck-01.jpg" alt="Cook.GPT pitch deck title slide" style="border-radius:12px;border:1.5px solid var(--ink)">`,
   talk: `<svg viewBox="0 0 400 220" role="img" aria-label="Two speech bubbles"><path d="M30 24h210a16 16 0 0 1 16 16v66a16 16 0 0 1-16 16H98l-36 32v-32H30a16 16 0 0 1-16-16V40a16 16 0 0 1 16-16z" fill="#fff" stroke="var(--ink)" stroke-width="3"/><path d="M44 58h170M44 86h110" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" opacity=".25"/><path d="M190 96h180a16 16 0 0 1 16 16v52a16 16 0 0 1-16 16h-22v28l-34-28H190a16 16 0 0 1-16-16v-52a16 16 0 0 1 16-16z" fill="var(--field)" stroke="var(--ink)" stroke-width="3"/><path d="m254 138 16 16 34-34" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  sport: `<svg viewBox="0 0 400 220" role="img" aria-label="A runner's track with a medal"><path d="M0 220 150 40h100l150 180z" fill="#ff5a4d"/><path d="M80 220 170 40M160 220l30-180M240 220 210 40M320 220 230 40" stroke="#fff" stroke-width="4"/><path d="m172 20 28 62 28-62" fill="none" stroke="var(--blue)" stroke-width="16"/><circle cx="200" cy="118" r="42" fill="#ffcf3f" stroke="var(--ink)" stroke-width="3"/><path d="m200 92 8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z" fill="var(--ink)"/></svg>`,
+  get sport() { return `<div class="four">${Object.keys(BALL).map(k => BALL[k]()).join("")}</div>` },
   code: `<svg viewBox="0 0 400 220" role="img" aria-label="A code window showing moles equals mass divided by molar mass"><rect x="20" y="16" width="360" height="188" rx="14" fill="var(--ink)"/><circle cx="46" cy="40" r="6" fill="#ff5a4d"/><circle cx="66" cy="40" r="6" fill="#ffcf3f"/><circle cx="86" cy="40" r="6" fill="#6cc5f5"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19"><text x="44" y="92" fill="#cbc6d0">mass = 36.03</text><text x="44" y="124" fill="#cbc6d0">molarMass = 18.015</text><text x="44" y="164" fill="#ffcf3f">moles = mass / molarMass</text></g></svg>`,
   same: `<svg viewBox="0 0 400 220" role="img" aria-label="Three StepPulse screens side by side"><image href="img/steps.png" x="24" y="14" width="106"/><image href="img/stress.png" x="147" y="14" width="106"/><image href="img/calories.png" x="270" y="14" width="106"/></svg>`,
 };
 const DECK = [["01", "title"], ["03", "our solution in four steps"], ["04", "identify, rescue, quantify and gamify"], ["08", "quality and risk"], ["09", "impact and feasibility"], ["11", "closing"]];
 const QUAL = [
   ["Good with people", "I know how to talk to customers.", "At ALL IT in Digital Mall, Petaling Jaya, I learned how to communicate with customers and built up my sales skills.", "talk", "experience", "See my work experience"],
-  ["Competitive", "I play several sports.", "Football is my main sport, and I also play pickleball, badminton and basketball. I represented my matriculation college in inter-matriculation competition.", "sport", "education", "See my matriculation"],
+  ["Competitive", "I play several sports.", "Football is my main sport, and I also play pickleball, badminton and basketball. I represented my matriculation college in inter-matriculation competition.", "sport", "sports", "See my sports"],
   ["Logical", "I check answers with code.", "I wrote a mole calculator in Java to prove the calculations I was doing in chemistry.", "code", "mole", "Try the mole calculator"],
   ["Team player", "I do my part for the team.", "At UMHackathon 2026 I designed the pitch deck for our four-person team while the others built, tested and filmed Cook.GPT.", "deck", "cookgpt", "See Cook.GPT"],
   ["Consistent", "I set a pattern and keep to it.", "StepPulse detail screens share the same ring, chart style and bottom bar. Learn one screen and you know the rest.", "same", "steppulse", "See StepPulse"],
 ];
 
+
+/* ---------- courts, balls, icons and cables ---------- */
+const ICON = {
+  me: `<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.6 3.6-7 8-7s7.4 2.4 8 7"/>`,
+  net: `<ellipse cx="12" cy="8" rx="8.5" ry="3.5"/><path d="M3.5 8v8c0 2 3.8 3.5 8.5 3.5s8.5-1.5 8.5-3.5V8M8 14h8m-2.5-2 2.5 2-2.5 2"/>`,
+  flask: `<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>`,
+  cup: `<path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.7 2.7 0 0 1 0 5.5H16M8 3v2.5M12 3v2.5"/>`,
+  term: `<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m6.5 9 3.5 3-3.5 3M12.5 15.5h5"/>`,
+  pen: `<path d="M4 20l1.2-5L16 4.2a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8L9 18.8zM14 6.2 17.8 10"/>`,
+  slide: `<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v3M8 21l4-2 4 2M7.5 12.5l3-3.5 2.5 2 3.5-4"/>`,
+  bag: `<path d="M4.5 8h15l1 13h-17zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>`,
+  cap: `<path d="M12 4 1.5 9 12 14l10.5-5zM6 11.5V17c2 2 10 2 12 0v-5.5M22 9.5V16"/>`,
+  ball: `<circle cx="12" cy="12" r="9.5"/><path d="m12 7.5 4.2 3-1.6 5H9.4l-1.6-5zM12 7.5v-5M16.2 10.5l5-1.5M14.6 15.5l3 4.2M9.4 15.5l-3 4.2M7.8 10.5 2.8 9"/>`,
+  chat: `<path d="M3 5h18v12H11l-5 4v-4H3zM7.5 9.5h9M7.5 12.8h5.5"/>`,
+  star: `<path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/>`,
+  lab: `<path d="M3 20h18M3 20V4M5 18C8 5 15 5 19 18"/><circle cx="12" cy="8.3" r="1.8"/>`,
+  map: `<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2.5" y="16" width="6" height="5" rx="1"/><rect x="15.5" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5.5 16v-4h13v4"/>`,
+  play: `<path d="M7 7h10a5 5 0 0 1 4.8 6.5l-1 3a2.2 2.2 0 0 1-3.8.6L15 15H9l-2 2.1a2.2 2.2 0 0 1-3.8-.6l-1-3A5 5 0 0 1 7 7zM7.5 9.5v3M6 11h3M16.5 11h.01"/>`,
+};
+const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const SURF = { foot: "#17753f", pick: "#1c57a0", bad: "#0b6467", bask: "#ad4a1c" };
+const LINES = {
+  foot: ["0 0 105 68", `<path d="M0 0H105V68H0ZM52.5 0V68M0 13.84H16.5V54.16H0M0 24.84H5.5V43.16H0M105 13.84H88.5V54.16H105M105 24.84H99.5V43.16H105M16.5 26.69A9.15 9.15 0 0 1 16.5 41.31M88.5 26.69A9.15 9.15 0 0 0 88.5 41.31"/><circle cx="52.5" cy="34" r="9.15"/><circle class="dot" cx="52.5" cy="34" r=".7"/><circle class="dot" cx="11" cy="34" r=".6"/><circle class="dot" cx="94" cy="34" r=".6"/>`],
+  pick: ["0 0 44 20", `<path class="zone" d="M15 0H29V20H15Z"/><path d="M0 0H44V20H0ZM15 0V20M29 0V20M0 10H15M29 10H44"/><path class="mesh" d="M22 -.8V20.8"/>`],
+  bad: ["0 0 13.4 6.1", `<path d="M0 0H13.4V6.1H0ZM0 .46H13.4M0 5.64H13.4M.76 0V6.1M12.64 0V6.1M4.72 0V6.1M8.68 0V6.1M0 3.05H4.72M8.68 3.05H13.4"/><path class="mesh" d="M6.7 -.2V6.3"/>`],
+  bask: ["0 0 28 15", `<path class="zone" d="M0 5.05H5.8V9.95H0ZM28 5.05H22.2V9.95H28Z"/><path d="M0 0H28V15H0ZM14 0V15M0 5.05H5.8V9.95H0M28 5.05H22.2V9.95H28M5.8 5.7A1.8 1.8 0 0 1 5.8 9.3M22.2 5.7A1.8 1.8 0 0 0 22.2 9.3M0 .9H2.99A6.75 6.75 0 0 1 2.99 14.1H0M28 .9H25.01A6.75 6.75 0 0 0 25.01 14.1H28"/><circle cx="14" cy="7.5" r="1.8"/><circle cx="1.575" cy="7.5" r=".3"/><circle cx="26.425" cy="7.5" r=".3"/>`],
+};
+const court = (k, fit = "slice", label = "") => `<svg class="court" viewBox="${LINES[k][0]}" preserveAspectRatio="xMidYMid ${fit}" ${label ? `role="img" aria-label="${label}"` : `aria-hidden="true"`}>${LINES[k][1]}</svg>`;
+const shade = `<ellipse cx="50" cy="97" rx="34" ry="5" fill="#000" opacity=".28"/>`;
+const pent = (x, y, r, a) => Array.from({ length: 5 }, (_, i) => { const t = (a + i * 72) * Math.PI / 180; return `${(x + r * Math.sin(t)).toFixed(1)} ${(y - r * Math.cos(t)).toFixed(1)}` }).join("L");
+let clipN = 0;
+const BALL = {
+  foot: () => { const c = "bc" + clipN++; return `<svg class="bl" viewBox="0 0 100 104" aria-hidden="true">${shade}<clipPath id="${c}"><circle cx="50" cy="50" r="44"/></clipPath><circle cx="50" cy="50" r="44" fill="#fff"/><g clip-path="url(#${c})"><path d="M50 98A46 46 0 0 0 96 40C90 66 74 82 30 90z" fill="#c9d3cf"/><path d="M${pent(50, 48, 16, 0)}Z${[0, 72, 144, 216, 288].map(a => { const t = a * Math.PI / 180; return `M${pent(50 + 45 * Math.sin(t), 48 - 45 * Math.cos(t), 15, a + 36)}Z` }).join("")}" fill="#14211b"/><path d="${[0, 72, 144, 216, 288].map(a => { const t = a * Math.PI / 180, S = Math.sin(t), C = Math.cos(t); return `M${50 + 16 * S} ${48 - 16 * C}L${50 + 32 * S} ${48 - 32 * C}` }).join("")}" stroke="#14211b" stroke-width="3"/></g><circle cx="50" cy="50" r="44" fill="none" stroke="#14211b" stroke-width="3"/></svg>` },
+  bask: () => `<svg class="bl" viewBox="0 0 100 104" aria-hidden="true">${shade}<circle cx="50" cy="50" r="44" fill="#f0812b"/><path d="M50 94A44 44 0 0 0 94 44C88 70 66 84 28 88z" fill="#cf6114"/><path d="M50 6V94M6 50H94M19 18C38 34 38 66 19 82M81 18C62 34 62 66 81 82" fill="none" stroke="#14211b" stroke-width="3.5"/><circle cx="50" cy="50" r="44" fill="none" stroke="#14211b" stroke-width="3"/></svg>`,
+  pick: () => `<svg class="bl" viewBox="0 0 100 104" aria-hidden="true">${shade}<circle cx="50" cy="50" r="44" fill="#dcf03c"/><path d="M50 94A44 44 0 0 0 94 44C88 70 66 84 28 88z" fill="#b3c91c"/><g fill="#5b6a08">${[[50, 48, 7], [28, 38, 6], [72, 38, 6], [36, 66, 6], [64, 66, 6], [50, 22, 5], [16, 58, 4], [84, 58, 4], [50, 83, 5]].map(h => `<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}"/>`).join("")}</g><circle cx="50" cy="50" r="44" fill="none" stroke="#14211b" stroke-width="3"/></svg>`,
+  bad: () => `<svg class="bl" viewBox="0 0 100 104" aria-hidden="true">${shade}<path d="M36 66 12 12Q22 2 32 10 41 0 50 8 59 0 68 10 78 2 88 12L64 66z" fill="#fff" stroke="#14211b" stroke-width="3" stroke-linejoin="round"/><path d="M60 66 74 8 88 12 64 66z" fill="#c9d3cf"/><path d="M41 66 32 10M50 66V8M59 66 68 10M20 30Q50 40 80 30M27 46Q50 54 73 46" fill="none" stroke="#14211b" stroke-width="2.5"/><path d="M33 66h34v10a17 17 0 0 1-34 0z" fill="#f3d9a4" stroke="#14211b" stroke-width="3"/><path d="M33 68h34v7H33z" fill="#ff5a4d" stroke="#14211b" stroke-width="3"/></svg>`,
+};
+const PORT = `<svg class="port" viewBox="0 0 34 30" aria-hidden="true"><path d="M2 2h30v20h-5v3h-5v3H12v-3H7v-3H2z" fill="#070d0a" stroke="#8b9a92" stroke-width="2"/><path d="M8 4v7M11 4v7M14 4v7M17 4v7M20 4v7M23 4v7M26 4v7" stroke="#e8b93c" stroke-width="1.5"/></svg>`;
+const WIRES = ["#ffd024", "#ff5a4d", "#5fc3ff", "#ffffff"];
+
+/* the starting eleven: id, name, icon, text, page, across and down in percent */
+const SQUAD = [
+  ["kmns", "KMNS", "flask", "Where I started: matriculation in Negeri Sembilan, finished with a PNGK of 3.75.", "education", 7, 50],
+  ["java", "Java", "cup", "I wrote a mole calculator in Java to check my chemistry answers.", "mole", 29, 11],
+  ["python", "Python", "term", "I made Guess the Number on my own for a UKM entry requirement.", "game", 27, 37],
+  ["figma", "Figma", "pen", "I designed all seven screens of StepPulse, a health app.", "steppulse", 27, 64],
+  ["canva", "Canva", "slide", "I made the pitch deck for Cook.GPT at UMHackathon 2026.", "cookgpt", 29, 90],
+  ["net", "Networks", "net", "I connect separate VLANs through one router. This is what I study.", "vlan", 55, 17],
+  ["me", "Kingston", "me", "Computer networking student, coder and footballer.", "about", 54, 50],
+  ["allit", "ALL IT", "bag", "I served customers and sold technology at Digital Mall, Petaling Jaya.", "experience", 55, 84],
+  ["utem", "UTeM", "cap", "I am studying Computer Networking here.", "education", 86, 15],
+  ["sport", "Sports", "ball", "Football first, then pickleball, badminton and basketball.", "sports", 89, 50],
+  ["hello", "Say hello", "chat", "Call, email or send me a message.", "contact", 86, 86],
+];
+const LINKS = [["kmns", "java"], ["kmns", "python"], ["kmns", "figma"], ["kmns", "canva"], ["java", "net"], ["python", "me"], ["figma", "me"], ["canva", "allit"], ["net", "me"], ["allit", "me"], ["net", "utem"], ["me", "sport"], ["allit", "hello"]];
+const SPORTS = {
+  foot: ["Football", "My main sport.", [["Players", "11 on each side"], ["Playing area", "Usually 105 × 68 m"], ["Played with", "A ball and two goals"], ["Like a network", "A pass goes to the next free player, the way a router sends a packet to the next hop."]]],
+  pick: ["Pickleball", "Quick hands and short rallies.", [["Players", "One or two on each side"], ["Playing area", "13.4 × 6.1 m, the same as badminton doubles"], ["Played with", "Solid paddles and a plastic ball with holes"], ["Like a network", "Each fast exchange is a request and a reply, like a ping."]]],
+  bad: ["Badminton", "Speed, reach and control.", [["Players", "One or two on each side"], ["Playing area", "13.4 × 6.1 m for doubles"], ["Played with", "Rackets and a shuttlecock"], ["Like a network", "Doubles partners cover for each other, like two links to the same place."]]],
+  bask: ["Basketball", "Five players, one plan.", [["Players", "Five on each side"], ["Playing area", "28 × 15 m"], ["Played with", "A ball and two hoops"], ["Like a network", "Everyone shares one ball and has to take turns, like devices sharing a channel."]]],
+};
+let sport = "foot", cur = "home";
+/* surface, badge and cable colour of each page header */
+const LOOK = { about: ["foot", "me", 0], education: ["pick", "cap", 0], experience: ["bask", "bag", 2], work: ["foot", "star", 1], cookgpt: ["bask", "slide", 0], game: ["pick", "play", 1], vlan: ["bad", "net", 0], mole: ["pick", "flask", 1], steppulse: ["bad", "pen", 1], lab: ["bask", "lab", 2], sports: ["foot", "ball", 0], qualities: ["bad", "star", 0], contact: ["pick", "chat", 1], design: ["foot", "map", 2] };
+
 /* ---------- pages ---------- */
-const intro = (h, p, kid) => `<section class="band intro">${kid ? `<nav class="crumb" aria-label="Breadcrumb"><a href="#work">Work</a> / ${h}</nav>` : ""}<h1 tabindex="-1">${h}</h1><p class="lead full"><span>${p}</span></p></section>`;
+const intro = (h, p, kid) => { const [k, ic, w] = LOOK[cur]; return `<section class="band intro s-${k}">${court(k)}<svg class="lead-in" viewBox="0 0 420 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M150 130C260 130 230 226 330 214S390 120 430 110" stroke="#0a120e" stroke-opacity=".35" stroke-width="13" transform="translate(4 9)"/><path d="M150 130C260 130 230 226 330 214S390 120 430 110" stroke="${WIRES[w]}" stroke-width="11"/></svg><span class="badge">${icon(ic)}</span><div>${kid ? `<nav class="crumb" aria-label="Breadcrumb"><a href="#work">Work</a> / ${h}</nav>` : ""}<h1 tabindex="-1">${h}</h1><p class="lead"><span>${p}</span></p></div></section>` };
 const shots = (...n) => n.map(s => `<img src="img/${s}.png" alt="StepPulse ${SCREENS[s][0].toLowerCase()} screen" width="288" height="628">`).join("");
 const num = (id, l, v, x = "") => `<div><label for="${id}">${l}</label><input type="text" inputmode="decimal" id="${id}" value="${v}" autocomplete="off" ${x}></div>`;
 const range = (id, l, v, a, b, u) => `<div><label for="${id}">${l} <output id="${id}o"></output></label><input type="range" id="${id}" min="${a}" max="${b}" value="${v}" data-u="${u}"></div>`;
 
 const PAGES = {
 home: ["Home", () => `
-<section class="band field"><div class="hero">
-  <div><h1 tabindex="-1">${esc(ME.name)}</h1>
+<section class="kick s-foot">${court("foot")}<div class="hero">
+  <div class="ht"><h1 tabindex="-1">${esc(ME.name)}</h1>
     <p class="lead">I study computer networking at UTeM. I write code, connect networks and play sport.</p>
     <div class="row"><a class="btn" href="#work">See my work</a><a class="btn alt" href="#contact">Contact me</a></div></div>
-  <div><div class="board grid" id="board" role="group" aria-label="Interface pieces you can move">
-    <div class="pc p-me"><button class="grab" aria-label="Move photo, use arrow keys">Kingston</button><div><img src="${esc(ME.photo)}" alt="Portrait of ${esc(ME.name)}"></div></div>
-    <div class="pc p-col"><button class="grab" aria-label="Move colour piece, use arrow keys">Colour</button><div class="sw" id="sw"></div></div>
-    <div class="pc p-ping"><button class="grab" aria-label="Move ping piece, use arrow keys">Say hello</button><div><div class="wire"><i></i></div><button class="tiny" id="ping">Send ping</button><p id="pong" role="status">VLAN 10 to VLAN 20</p></div></div>
-    <div class="pc p-cor"><button class="grab" aria-label="Move corners piece, use arrow keys">Corners</button><div><input type="range" id="cor" min="0" max="26" value="14" aria-label="Corner roundness"></div></div>
-  </div><div class="hint"><span>Drag the pieces by their title bars. The colour changes the whole site.</span><button class="link" id="reset">Reset</button></div></div>
+  <div class="hb"><div class="pitch" id="pitch" role="group" aria-label="Eleven players joined by network cables. Choose one to pass the ball to it. Arrow keys move it.">
+    <svg id="cab" aria-hidden="true"></svg>
+    ${SQUAD.map(n => `<button class="pl${n[0] === "me" ? " cap" : ""}" data-n="${n[0]}" aria-pressed="false"><i>${n[0] === "me" ? `<img src="${esc(ME.photo)}" alt="" draggable="false">` : icon(n[2])}</i><span>${n[1]}</span></button>`).join("")}
+    <span id="fb" aria-hidden="true">${BALL.foot()}</span></div>
+    <div class="hint"><span>Tap a player to pass the ball. Drag to change the formation.</span><span class="kit"><span>Kit</span><span class="sw" id="sw"></span><button class="link" id="reset">Reset</button></span></div></div>
+  <div class="hs1" aria-live="polite"><p id="hop"></p><h2 id="hn"></h2><p id="hd"></p><a class="btn" id="hl" href="#about">Open page</a></div>
 </div></section>
+<section class="courts" aria-label="Sports I play">${Object.keys(SPORTS).map(k => `<a class="s-${k}" href="#sports" data-sp="${k}">${court(k)}${BALL[k]()}<b>${SPORTS[k][0]}</b><span>${SPORTS[k][1]}</span></a>`).join("")}</section>
 <section class="band"><div class="two">
   <div>${NET(false)}</div>
-  <div><h2>Networks that talk to each other</h2><p class="lead">Two VLANs cannot reach each other until a router joins them. Send a ping and watch each step.</p><div class="row"><a class="btn" href="#vlan">Open inter-VLAN routing</a></div></div>
+  <div><h2>Networks that talk to each other</h2><p class="lead">Two VLANs cannot reach each other until a router joins them. Send a ping and watch it cross.</p><div class="row"><button class="btn" id="ping">Send ping</button><a class="btn alt" href="#vlan">See each step</a></div><p id="pong" role="status">PC-A is in VLAN 10. PC-B is in VLAN 20.</p></div>
 </div></section>
-<section class="band" style="padding-top:0"><div><h2>Get to know me</h2><div class="go">
-  <a href="#education"><b>Education</b><span>UTeM and matriculation at KMNS</span></a><a href="#experience"><b>Experience</b><span>Working at ALL IT</span></a><a href="#qualities"><b>Qualities</b><span>What I am like to work with</span></a><a href="#design"><b>Design notes</b><span>The HCI thinking behind this site</span></a>
-</div></div></section>`],
+<section class="band rack"><div><h2>Get to know me</h2><div class="ports">${[["education", "Education", "UTeM and matriculation at KMNS"], ["experience", "Experience", "Working at ALL IT"], ["qualities", "Qualities", "What I am like to work with"], ["design", "Design notes", "The HCI thinking behind this site"]].map((x, i) => `<a href="#${x[0]}" style="--w:${WIRES[i]}">${PORT}<u></u><span class="pc1"><b>${x[1]}</b><span>${x[2]}</span></span></a>`).join("")}</div></div></section>`],
 
 about: ["About", () => intro("About me", "I am a networking student who writes code, plays sport and has worked with customers.") + `
 <section class="band"><div class="two topal ab"><div class="photo"><img src="${esc(ME.photo)}" alt="Portrait of ${esc(ME.name)}"></div>
   <div><h2 style="margin-bottom:22px">Personal details</h2>${facts([["Name", esc(ME.name)], ["Studying", esc(ME.programme)], ["University", esc(ME.university)], ["Before that", "Matriculation at KMNS, PNGK 3.75"], ["Worked at", "ALL IT, Digital Mall, Petaling Jaya"], ["Sport", "Football, pickleball, badminton and basketball"], ["GitHub", web(ME.github)], ["Languages", esc(ME.languages)], ["Based in", esc(ME.location)], ["Available", esc(ME.available)], ["Phone", tel()], ["Email", mail()]])}
-  <div class="row"><a class="btn" href="#contact">Contact me</a><a class="btn alt" href="#qualities">My qualities</a></div></div>
-</div></section>`],
+  <div class="row"><a class="btn" href="#contact">Contact me</a><a class="btn alt" href="#sports">My sports</a></div></div>
+</div></section>
+<section class="band rack"><div><h2>My season so far</h2><ol class="flow">${[["Matriculation", "KMNS, batch 2024/2025. Finished with a PNGK of 3.75."], ["ALL IT", "About May to August 2025. Sales and customer service in Digital Mall."], ["Guess the Number", "June 2025. A Python game for a UKM entry requirement."], ["UMHackathon", "April 2026. Pitch deck for Cook.GPT, in a team of four."], ["StepPulse", "Semester I 2026/2027 at UTeM. A health app designed in Figma."]].map(x => `<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ol></div></section>`],
 
 education: ["Education", () => intro("Academic history", "From matriculation science to a networking degree.") + `
 <section class="band"><ol class="time">${SCHOOLS.map(s => `<li><div><p class="st">${esc(s.stage)}</p><p class="small">${esc(s.years || s.now)}</p>${s.big ? `<p class="gpa">${s.big}</p><p class="small">${s.bigLabel}</p>` : ""}</div><div><h2>${esc(s.place)}</h2><p class="c">${esc(s.course)}</p><h3 class="sbt">Subjects and what I can show</h3><ul class="subs">${s.subjects.map(x => `<li><b>${x[0]}</b><a href="#${x[2]}">${x[1]}</a></li>`).join("")}</ul></div></li>`).join("")}</ol></section>`],
@@ -100,8 +165,8 @@ experience: ["Experience", () => intro("Work experience", "Learning on the shop 
 work: ["Work", () => intro("Work", "Projects from university, matriculation and outside class, plus small practice demos you can use right here.") + `
 <section class="band"><div class="filters" role="group" aria-label="Filter work">${[["all", "All work"], ["uni", "University"], ["mat", "Matriculation"], ["hack", "Outside class"], ["demo", "Practice demos"]].map(([k, t], i) => `<button class="chip" data-f="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
 <div class="works" aria-live="polite">
-<a class="wk big" data-k="hack" href="#cookgpt"><div class="tx"><h2>Cook.GPT</h2><p>A prototype that turns a fridge photo into meal ideas. I designed the pitch deck for our team of four.</p><p class="meta">Team project, UMHackathon 2026</p><p class="row"><span class="btn">See the project</span></p></div><div class="dk"><img src="img/deck-03.jpg" alt="Cook.GPT slide showing the solution in four steps"></div></a>
-<a class="wk big ukm" data-k="hack" href="#game"><div class="tx"><h2>Guess the Number</h2><p>A Python game I made alone to meet an entry requirement for UKM.</p><p class="meta">Solo project, June 2025</p><p class="row"><span class="btn">Play the game</span></p></div><div class="dk"><img src="img/game-win.jpg" alt="Guess the Number game after a win" width="900" height="990"></div></a>
+<a class="wk big s-pick" data-k="hack" href="#cookgpt"><div class="tx"><h2>Cook.GPT</h2><p>A prototype that turns a fridge photo into meal ideas. I designed the pitch deck for our team of four.</p><p class="meta">Team project, UMHackathon 2026</p><p class="row"><span class="btn">See the project</span></p></div><div class="dk"><img src="img/deck-03.jpg" alt="Cook.GPT slide showing the solution in four steps"></div></a>
+<a class="wk big ukm s-bask" data-k="hack" href="#game"><div class="tx"><h2>Guess the Number</h2><p>A Python game I made alone to meet an entry requirement for UKM.</p><p class="meta">Solo project, June 2025</p><p class="row"><span class="btn">Play the game</span></p></div><div class="dk"><img src="img/game-win.jpg" alt="Guess the Number game after a win" width="900" height="990"></div></a>
 <a class="wk w3" data-k="uni" href="#vlan"><div class="pic">${NET(false).replace('id="pk"', "")}</div><div class="tx"><h2>Inter-VLAN routing</h2><p>Joining two separate networks through one router.</p><p class="meta">Local Area Network, UTeM</p></div></a>
 <a class="wk w3" data-k="mat" href="#mole"><div class="pic">${MOL}</div><div class="tx"><h2>Mole calculator</h2><p>A Java program that proves chemistry calculations.</p><p class="meta">Chemistry, Java</p></div></a>
 <a class="wk w3" data-k="uni" href="#steppulse"><div class="pic"><div class="phones">${shots("steps", "dashboard", "calories")}</div></div><div class="tx"><h2>StepPulse</h2><p>A seven-screen health app I designed in Figma.</p><p class="meta">Group project, Human Computer Interaction, UTeM</p></div></a>
@@ -178,6 +243,14 @@ lab: ["Practice lab", () => intro("Practice lab", "Four small demos that match s
 <section class="band"><div class="two topal"><div><h2>Quadratic grapher</h2><p class="tag">Mathematics</p><div class="fields abc">${num("qa", "a", "1")}${num("qb", "b", "-2")}${num("qc", "c", "-3")}</div><div id="qo" style="margin-top:22px" aria-live="polite"></div></div><div class="plot line" id="qp2"></div></div></section>
 <section class="band tint"><div class="two topal"><div><h2>Writing checker</h2><p class="tag">English</p><div class="fields"><div><label for="wt">Your text</label><textarea id="wt">A good report is easy to read. Short sentences help the reader follow each point. When a sentence keeps going and adds more and more ideas without stopping, the reader can lose the main point before reaching the end.</textarea></div></div></div><div id="wo"></div></div><p class="small" style="margin-top:26px">All four are practice demos made for this portfolio. Projectile motion ignores air resistance and uses g = 9.81 m/s².</p></section>`],
 
+sports: ["Sports", () => intro("Sports", "Football is my main sport. I also play pickleball, badminton and basketball.") + `
+<section class="band"><div><div class="filters pick" role="group" aria-label="Choose a sport">${Object.keys(SPORTS).map(k => `<button class="chip" data-sp="${k}" aria-pressed="false">${BALL[k]()}${SPORTS[k][0]}</button>`).join("")}</div>
+<div class="arena"><div id="ar"></div><div aria-live="polite"><h2 id="an"></h2><p class="lead" id="al" style="margin-bottom:22px"></p><div id="af"></div></div></div></div></section>
+<section class="band s-foot pen"><div class="two topal"><div><h2>Take a penalty</h2><p class="lead">You have five shots. Pick a spot. The keeper guesses left, middle or right.</p><p class="ans" id="ps1" style="margin:26px 0 6px">0 goals</p><p id="pm" role="status">Five shots left.</p><ul class="dots" id="pd" aria-hidden="true"></ul><div class="row"><button class="btn" id="pr">New round</button></div></div>
+<div class="goal" id="goal"><svg viewBox="0 0 600 380" aria-hidden="true"><path d="M0 268H600V380H0Z" fill="#12653a"/><path d="M0 268H600M70 268 20 380M530 268 580 380" stroke="#fff" stroke-width="4" fill="none"/><path d="M60 40 100 76H500L540 40M100 76V250M500 76V250M100 250H500M60 268 100 250M540 268 500 250" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/><path d="${Array.from({ length: 15 }, (_, i) => `M${74 + i * 32} 48V264`).join("")}${Array.from({ length: 7 }, (_, i) => `M62 ${66 + i * 30}H538`).join("")}" stroke="#fff" stroke-width="1.5" opacity=".38"/><path d="M60 270V40H540V270" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/>
+<g id="kp"><path d="M282 214 276 262M318 214 324 262" stroke="#14211b" stroke-width="15" stroke-linecap="round"/><path d="M272 158 236 128M328 158 364 128" stroke="var(--field)" stroke-width="17" stroke-linecap="round"/><circle cx="232" cy="124" r="12" fill="#ff5a4d"/><circle cx="368" cy="124" r="12" fill="#ff5a4d"/><path d="M268 146h64l-6 74h-52z" fill="var(--field)"/><circle cx="300" cy="126" r="20" fill="#c98d62"/><path d="M280 122a20 20 0 0 1 40 0q-20-10-40 0" fill="#14211b"/></g></svg>${[["left", "top"], ["middle", "top"], ["right", "top"], ["left", "bottom"], ["middle", "bottom"], ["right", "bottom"]].map(([a, b]) => `<button data-z="${a} ${b}" aria-label="Shoot ${b} ${a}"></button>`).join("")}<span id="pb" aria-hidden="true">${BALL.foot()}</span></div></div></section>
+<section class="band"><div class="two"><div class="panel">${ART.sport}</div><div><h2>Playing for my college</h2><p class="lead">I represented my matriculation college in inter-matriculation competition.</p><div class="row"><a class="btn" href="#qualities">See my qualities</a></div></div></div></section>`],
+
 qualities: ["Qualities", () => intro("Personal qualities", "Pick a quality to see where it comes from.") + `
 <section class="band"><div class="ql"><div class="tabs" role="tablist" aria-label="Personal qualities" aria-orientation="vertical">${QUAL.map((q, i) => `<button role="tab" id="t${i}" aria-controls="qp" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${q[0]}</b><span>${q[1]}</span></button>`).join("")}</div><div class="panel" id="qp" role="tabpanel" aria-labelledby="t0"></div></div></section>
 <section class="band" style="padding-top:0"><div><h2>Skills</h2><ul class="skills">${SKILLS.map(s => `<li><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join("")}</ul></div></section>`],
@@ -192,18 +265,18 @@ contact: ["Contact", () => intro("Contact me", "For internships, projects or a q
 <div><button class="btn">Prepare message</button><p class="small" style="margin-top:10px">This prepares the message for you to send from your own ${ME.email ? "email" : "phone"}.</p></div></form><div id="out" tabindex="-1" hidden></div></div></div></section>`],
 
 design: ["Design notes", () => intro("Design notes", "How this site puts Human Computer Interaction ideas into practice.") + `
-<section class="band"><div><h2>How it is organised</h2><p class="lead">Fourteen pages, never more than two levels below Home. The menu holds the seven main pages and the footer lists them all.</p>
-<div class="map"><a class="root" href="#home">Home</a><ul>${[["about"], ["education"], ["experience"], ["work", KIDS], ["qualities"], ["contact"], ["design"]].map(([p, c]) => `<li><a href="#${p}">${PAGES[p][0]}</a>${c ? `<ul>${c.map(k => `<li><a href="#${k}">${PAGES[k][0]}</a></li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></div></div></section>
-<section class="band" style="padding-top:0"><div><h2>Colour and type</h2><div class="pal"><div style="background:var(--field)"><b>Field</b>Headers and highlights. You can change it.</div><div style="background:var(--tint)"><b>Tint</b>Quiet areas</div><div style="background:var(--ink);color:#fff"><b>Ink</b>Text and main buttons</div><div style="background:var(--blue);color:#fff"><b>Blue</b>Links, focus</div></div>
-<div class="type"><div><p class="a">Outfit</p><p>For headings. Round and open, so titles feel friendly.</p></div><div><p class="b">Figtree</p><p>For reading. Clear letter shapes at 17 pixels with generous line spacing.</p></div></div></div></section>
-<section class="band tint"><div><h2>Five ways to interact</h2><ul class="prin">${[["Direct manipulation", "Drag interface pieces on the home page and see the result at once.", "home"], ["Menu selection", "Use the main menu, or filter projects by where they come from.", "work"], ["Form fill-in", "Type a formula or write a message. Labels stay visible and errors explain the fix.", "mole"], ["Command language", "Press / and type a command such as open vlan or colour pink.", "ask:open mole"], ["Natural language", "Ask a plain question such as where does Kingston study?", "ask:where does Kingston study?"]].map(p => `<li><h3>${p[0]}</h3><p>${p[1]}</p><button data-go="${p[2]}" aria-label="Try ${p[0].toLowerCase()}">Try it</button></li>`).join("")}</ul></div></section>
-<section class="band"><div><h2>Design principles</h2><ul class="prin">${[["Visibility of status", "The ping shows each step as it happens, and the menu marks the page you are on.", "vlan"], ["Consistency", "Every page opens with the same coloured header and ends with links to the page before and after.", "about"], ["User control", "Reset undoes every change on the home page, and Escape closes the search window.", "home"], ["Error prevention", "The contact form checks each field and keeps your draft if you leave the page.", "contact"], ["Immediate feedback", "The demos answer while you type or slide, with no button to press.", "lab"], ["Accessibility", "Large targets, strong contrast, keyboard control and support for reduced motion.", "qualities"]].map(p => `<li><h3>${p[0]}</h3><p>${p[1]}</p><a href="#${p[2]}">See ${PAGES[p[2]][0]}</a></li>`).join("")}</ul></div></section>`],
+<section class="band"><div><h2>How it is organised</h2><p class="lead">Fifteen pages, never more than two levels below Home. The menu holds the eight main pages and the footer lists them all.</p>
+<div class="map"><a class="root" href="#home">Home</a><ul>${[["about"], ["education"], ["experience"], ["work", KIDS], ["sports"], ["qualities"], ["contact"], ["design"]].map(([p, c]) => `<li><a href="#${p}">${PAGES[p][0]}</a>${c ? `<ul>${c.map(k => `<li><a href="#${k}">${PAGES[k][0]}</a></li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></div></div></section>
+<section class="band" style="padding-top:0"><div><h2>Colour and type</h2><div class="pal"><div class="s-foot"><b>Pitch</b>Football</div><div class="s-pick"><b>Court blue</b>Pickleball</div><div class="s-bad"><b>Court teal</b>Badminton</div><div class="s-bask"><b>Hardwood</b>Basketball</div><div style="background:var(--field)"><b>Kit</b>Main buttons and highlights. You can change it.</div><div style="background:var(--ink);color:#fff"><b>Rack</b>Text and network equipment</div></div>
+<div class="type"><div><p class="a">Barlow Condensed</p><p>For headings. Tall and narrow, like the lettering on a jersey or an equipment label.</p></div><div><p class="b">Barlow</p><p>For reading. The wider version of the same family, at 17 pixels with generous line spacing.</p></div></div></div></section>
+<section class="band tint"><div><h2>Five ways to interact</h2><ul class="prin">${[["Direct manipulation", "Drag the players on the home page and the cables follow at once.", "home"], ["Menu selection", "Use the main menu, or filter projects by where they come from.", "work"], ["Form fill-in", "Type a formula or write a message. Labels stay visible and errors explain the fix.", "mole"], ["Command language", "Press / and type a command such as open vlan or colour pink.", "ask:open mole"], ["Natural language", "Ask a plain question such as where does Kingston study?", "ask:where does Kingston study?"]].map(p => `<li><h3>${p[0]}</h3><p>${p[1]}</p><button data-go="${p[2]}" aria-label="Try ${p[0].toLowerCase()}">Try it</button></li>`).join("")}</ul></div></section>
+<section class="band"><div><h2>Design principles</h2><ul class="prin">${[["Metaphor", "Pages are players and links are cables, so the home page works like a team and a network at once.", "home"], ["Visibility of status", "The ping shows each step as it happens, and the menu marks the page you are on.", "vlan"], ["Consistency", "Every page opens with a court and a player badge, and ends with links to the page before and after.", "about"], ["User control", "Reset undoes every change on the home page, and Escape closes the search window.", "home"], ["Error prevention", "The contact form checks each field and keeps your draft if you leave the page.", "contact"], ["Immediate feedback", "The demos answer while you type or slide, with no button to press.", "lab"], ["Accessibility", "Large targets, strong contrast, keyboard control and support for reduced motion.", "qualities"]].map(p => `<li><h3>${p[0]}</h3><p>${p[1]}</p><a href="#${p[2]}">See ${PAGES[p[2]][0]}</a></li>`).join("")}</ul></div></section>`],
 };
 const ORDER = Object.keys(PAGES);
 
 /* ---------- colour ---------- */
-const COLOURS = { sky: ["#6cc5f5", "#e4f4fd"], orange: ["#ff7d52", "#ffe9e1"], yellow: ["#ffcf3f", "#fff5d6"], pink: ["#ff9ec4", "#ffebf3"] };
-const paint = c => { const v = COLOURS[c] || COLOURS.sky, s = document.documentElement.style; s.setProperty("--field", v[0]); s.setProperty("--tint", v[1]); store.set("kns-colour2", c); $$("#sw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c)) };
+const COLOURS = { yellow: ["#ffd024", "#fff3c4"], sky: ["#7fd0ff", "#dcf1ff"], orange: ["#ff9a57", "#ffe6d3"], pink: ["#ffa3cb", "#ffe5f0"] };
+const paint = c => { const v = COLOURS[c] || COLOURS.yellow, s = document.documentElement.style; s.setProperty("--field", v[0]); s.setProperty("--tint", v[1]); store.set("kns-kit", c); $$("#sw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c)) };
 let toastT; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600) };
 const copy = async (text, ok) => { try { await navigator.clipboard.writeText(text); toast(ok) } catch { toast("Copy is blocked here. Select the text instead.") } };
 
@@ -230,21 +303,52 @@ const dots = n => [24, 16, 8, 0].map(s => Math.floor(n / 2 ** s) % 256).join("."
 /* ---------- behaviour per page ---------- */
 const RUN = {
   home() {
-    const board = $("#board"), pcs = $$(".pc", board);
-    $("#sw").innerHTML = Object.keys(COLOURS).map(c => `<button data-c="${c}" style="background:${COLOURS[c][0]}" aria-label="${c}" aria-pressed="false"></button>`).join("");
+    const box = $("#pitch"), svg = $("#cab"), fb = $("#fb"), pls = $$(".pl", box), P = {}, el = k => pls.find(p => p.dataset.n === k), of = k => SQUAD.find(n => n[0] === k);
+    let at = "me", W, H, moved = false, run = 0;
+    const tall = () => W < 560;
+    const wire = (a, b, i) => { const p = P[a], q = P[b], dx = q[0] - p[0], dy = q[1] - p[1], s = i % 2 ? .13 : -.13; return `M${p[0]} ${p[1]}C${p[0] + dx * .35 - dy * s} ${p[1] + dy * .35 + dx * s} ${p[0] + dx * .65 - dy * s} ${p[1] + dy * .65 + dx * s} ${q[0]} ${q[1]}` };
+    const rest = k => { const o = el(k).firstElementChild.offsetWidth * .4; return [P[k][0] + o, P[k][1] + o] };
+    const ball = (x, y, a = 0) => fb.style.transform = `translate(${x}px,${y}px) rotate(${a}deg)`;
+    const cables = () => { svg.innerHTML = LINKS.map(([a, b], i) => { const d = wire(a, b, i); return `<path d="${d}" class="sh"/><path d="${d}" class="wr" id="w${i}" stroke="${WIRES[i % 4]}"/><path d="${d}" class="gl"/>` }).join("");
+      svg.insertAdjacentHTML("beforeend", LINKS.map(([a, b], i) => { const w = $("#w" + i), L = w.getTotalLength(); return [[a, 1], [b, 0]].map(([k, s]) => { const r = el(k).firstElementChild.offsetWidth / 2 + 7; if (L < r * 2) return ""; const u = w.getPointAtLength(s ? r : L - r), v = w.getPointAtLength(s ? r + 3 : L - r - 3); return `<g transform="translate(${u.x} ${u.y}) rotate(${Math.atan2(v.y - u.y, v.x - u.x) * 180 / Math.PI})"><rect x="-9" y="-6.5" width="19" height="13" rx="2.5" class="jk"/><path d="M-6 -3h6M-6 0h6M-6 3h6" class="pin"/></g>` }).join("") }).join("")) };
+    const put = (k, x, y) => { P[k] = [Math.max(28, Math.min(W - 28, x)), Math.max(28, Math.min(H - 44, y))]; el(k).style.transform = `translate(${P[k][0]}px,${P[k][1]}px)` };
+    const lay = () => { W = box.clientWidth; H = box.clientHeight; if (!W) return; SQUAD.forEach(n => tall() ? put(n[0], n[6] / 100 * W * .94 + W * .03, (100 - n[5]) / 100 * H) : put(n[0], n[5] / 100 * W, n[6] / 100 * H)); cables(); ball(...rest(at)) };
+    const tell = (k, way) => { const n = of(k); pls.forEach(p => p.setAttribute("aria-pressed", p.dataset.n === k)); $("#hn").textContent = n[1]; $("#hd").textContent = n[3]; $("#hl").href = "#" + n[4]; $("#hl").textContent = `Open ${PAGES[n[4]][0]}`;
+      $("#hop").textContent = way.length < 2 ? k === "me" ? "The captain has the ball" : `${n[1]} has the ball` : `${way.length - 1} ${way.length === 2 ? "pass" : "passes"}: ${way.map(w => of(w)[1]).join(" to ")}` };
+    const find = (a, b) => { const from = { [a]: null }, line = [a]; while (line.length) { const x = line.shift(); if (x === b) break; for (const [p, q] of LINKS) { const y = p === x ? q : q === x ? p : 0; if (y && !(y in from)) { from[y] = x; line.push(y) } } } const w = [b]; while (from[w[0]]) w.unshift(from[w[0]]); return w };
+    const pass = to => { const way = find(at, to), me = ++run; at = to; if (way.length < 2 || calm.matches) { ball(...rest(to)); tell(to, way); return }
+      $("#hop").textContent = "Passing"; let i = 0, t0;
+      const step = t => { if (me !== run || !box.isConnected) return; t0 ??= t; const a = way[i], b = way[i + 1], n = LINKS.findIndex(l => l.includes(a) && l.includes(b)), w = $("#w" + n), L = w.getTotalLength(), k = Math.min(1, (t - t0) / 460), e = k * k * (3 - 2 * k), u = w.getPointAtLength(LINKS[n][0] === a ? L * e : L * (1 - e)), o = rest(a)[0] - P[a][0], z = rest(b)[0] - P[b][0], g = o + (z - o) * e; ball(u.x + g, u.y + g, (i + e) * 300);
+        if (k === 1) { i++; t0 = t } if (i < way.length - 1) requestAnimationFrame(step); else { ball(...rest(to)); tell(to, way) } };
+      requestAnimationFrame(step) };
+    pls.forEach(p => { const k = p.dataset.n; let d;
+      p.onpointerdown = e => { p.setPointerCapture(e.pointerId); d = [e.clientX - P[k][0], e.clientY - P[k][1], e.clientX, e.clientY]; moved = false };
+      p.onpointermove = e => { if (!d || (!moved && Math.hypot(e.clientX - d[2], e.clientY - d[3]) < 6)) return; if (!moved) { moved = true; run++; p.classList.add("up") } put(k, e.clientX - d[0], e.clientY - d[1]); cables(); ball(...rest(at)) };
+      p.onpointerup = p.onpointercancel = () => { d = null; p.classList.remove("up") };
+      p.onclick = () => { if (moved) { moved = false; return } pass(k) };
+      p.onkeydown = e => { const m = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (m) { e.preventDefault(); run++; put(k, P[k][0] + m[0], P[k][1] + m[1]); cables(); ball(...rest(at)) } } });
+    $("#sw").innerHTML = Object.keys(COLOURS).map(c => `<button data-c="${c}" style="background:${COLOURS[c][0]}" aria-label="${c} kit" aria-pressed="false"></button>`).join("");
     $("#sw").onclick = e => { const c = e.target.dataset.c; if (c) paint(c) };
-    paint(store.get("kns-colour2") || "sky");
-    const place = (p, x, y) => { p.style.right = "auto"; p.style.left = Math.max(0, Math.min(board.clientWidth - p.offsetWidth, x)) + "px"; p.style.top = Math.max(0, Math.min(board.clientHeight - 40, y)) + "px" };
-    const pick = p => pcs.forEach(q => q.classList.toggle("on", q === p));
-    pcs.forEach(p => { const g = $(".grab", p); let d;
-      g.onpointerdown = e => { g.setPointerCapture(e.pointerId); d = [e.clientX - p.offsetLeft, e.clientY - p.offsetTop]; pick(p) };
-      g.onpointermove = e => { if (d) place(p, e.clientX - d[0], e.clientY - d[1]) };
-      g.onpointerup = g.onpointercancel = () => d = null;
-      g.onfocus = () => pick(p);
-      g.onkeydown = e => { const m = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (m) { e.preventDefault(); place(p, p.offsetLeft + m[0], p.offsetTop + m[1]) } } });
-    $("#cor").oninput = e => board.style.setProperty("--r", e.target.value + "px");
-    const wire = $(".wire"); $("#ping").onclick = () => { clearTimeout(timer); wire.classList.remove("go"); void wire.offsetWidth; wire.classList.add("go"); $("#pong").textContent = "Sending"; timer = setTimeout(() => $("#pong").textContent = "Hello from VLAN 20", 900) };
-    $("#reset").onclick = () => { clearTimeout(timer); pcs.forEach(p => p.removeAttribute("style")); pick(); $("#cor").value = 14; board.style.removeProperty("--r"); wire.classList.remove("go"); $("#pong").textContent = "VLAN 10 to VLAN 20"; paint("sky"); toast("Back to how it was") };
+    paint(store.get("kns-kit") || "yellow");
+    lay(); tell("me", ["me"]); let last = W; new ResizeObserver(() => { if (box.clientWidth !== last) { last = box.clientWidth; lay() } }).observe(box);
+    $("#reset").onclick = () => { run++; at = "me"; lay(); tell("me", ["me"]); paint("yellow"); toast("Back to how it was") };
+    $$("[data-sp]").forEach(a => a.addEventListener("click", () => sport = a.dataset.sp));
+    const pk = $("#pk"), go = ([x, y], t) => { pk.style.transitionDuration = t + "ms"; pk.style.transform = `translate(${x}px,${y}px)` };
+    $("#ping").onclick = () => { clearTimeout(timer); go([110, 336], 0); pk.setAttribute("opacity", 1); void pk.getBoundingClientRect(); $("#pong").textContent = "Sending"; const q = [[280, 220], [280, 62], [280, 220], [450, 336]], t = calm.matches ? 0 : 420; let i = 0;
+      const next = () => { if (i === q.length) { $("#pong").textContent = "PC-B says hello from VLAN 20."; return } go(q[i++], t); timer = setTimeout(next, t + 40) }; next() };
+  },
+  sports() {
+    const show = k => { sport = k; $$(".pick .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.sp === k)); const v = SPORTS[k]; $("#ar").className = "s-" + k; $("#ar").innerHTML = court(k, "meet", `${v[0]} playing area from above`) + BALL[k](); $("#an").textContent = v[0]; $("#al").textContent = v[1]; $("#af").innerHTML = facts(v[2]) };
+    $(".pick").onclick = e => { const b = e.target.closest("button"); if (b) show(b.dataset.sp) }; show(sport);
+    const X = { left: 20, middle: 50, right: 80 }, Y = { top: 27, bottom: 58 }, zs = $$("#goal button"), pb = $("#pb"), kp = $("#kp"); let shots, goals;
+    const back = () => { pb.style.left = "50%"; pb.style.top = "88%"; pb.classList.remove("in"); kp.style.transform = "" };
+    const draw = () => { $("#ps1").textContent = `${goals} ${goals === 1 ? "goal" : "goals"}`; $("#pd").innerHTML = Array.from({ length: 5 }, (_, i) => `<li class="${i < shots.length ? shots[i] ? "g" : "m" : ""}"></li>`).join("") };
+    const start = () => { clearTimeout(timer); shots = []; goals = 0; back(); draw(); $("#pm").textContent = "Five shots left."; zs.forEach(z => z.disabled = false) };
+    zs.forEach(z => z.onclick = () => { if (shots.length > 4) return; clearTimeout(timer); const [a, b] = z.dataset.z.split(" "), g = ["left", "middle", "right"][Math.floor(Math.random() * 3)], hit = g !== a; shots.push(hit); goals += hit; draw(); zs.forEach(q => q.disabled = true);
+      pb.style.left = X[a] + "%"; pb.style.top = Y[b] + "%"; pb.classList.add("in"); kp.style.transform = g === "middle" ? "translateY(-16px)" : `translate(${g === "left" ? -150 : 150}px,${b === "top" ? -6 : 34}px) rotate(${g === "left" ? -52 : 52}deg)`;
+      const left = 5 - shots.length; $("#pm").textContent = `${hit ? "Goal." : "Saved."} ${left ? `${left} ${left === 1 ? "shot" : "shots"} left.` : `You scored ${goals} out of 5.`}`;
+      if (left) timer = setTimeout(() => { back(); zs.forEach(q => q.disabled = false); if (document.activeElement === document.body) z.focus({ preventScroll: true }) }, calm.matches ? 500 : 1300) });
+    $("#pr").onclick = start; start();
   },
   work() {
     $(".filters").onclick = e => { const f = e.target.dataset.f; if (!f) return; $$(".chip").forEach(c => c.setAttribute("aria-pressed", c === e.target)); $$(".wk").forEach(w => w.hidden = f !== "all" && w.dataset.k !== f) };
@@ -360,15 +464,15 @@ const RUN = {
 };
 
 /* ---------- navigation ---------- */
-const NAV = ["home", "about", "education", "experience", "work", "qualities", "contact"];
+const NAV = ["home", "about", "education", "experience", "work", "sports", "qualities", "contact"];
 $("#nav").innerHTML = NAV.map(p => `<a href="#${p}">${PAGES[p][0]}</a>`).join("");
-$("#fnav").innerHTML = ORDER.map(p => `<a href="#${p}">${PAGES[p][0]}</a>`).join("");
+$("#fnav").innerHTML = ORDER.map(p => `<a href="#${p}">${PORT}${PAGES[p][0]}</a>`).join("");
 const menu = o => { $("#nav").classList.toggle("open", o); $("#burger").setAttribute("aria-expanded", o); $("#burger").textContent = o ? "Close" : "Menu" };
 $("#burger").onclick = () => menu(!$("#nav").classList.contains("open"));
 let first = true;
 const route = () => {
   const p = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "home", i = ORDER.indexOf(p), a = ORDER[i - 1], b = ORDER[i + 1], m = $("#main");
-  m.innerHTML = `<div class="enter">${PAGES[p][1]()}</div><nav class="pn" aria-label="Previous and next page">${a ? `<a href="#${a}"><span>Previous</span><b>${PAGES[a][0]}</b></a>` : "<i></i>"}<a href="#${b || "home"}"><span>${b ? "Next" : "Back to start"}</span><b>${PAGES[b || "home"][0]}</b></a></nav>`;
+  cur = p; m.innerHTML = `<div class="enter">${PAGES[p][1]()}</div><nav class="pn" aria-label="Previous and next page">${a ? `<a href="#${a}"><span>Previous</span><b>${PAGES[a][0]}</b></a>` : "<i></i>"}<a href="#${b || "home"}"><span>${b ? "Next" : "Back to start"}</span><b>${PAGES[b || "home"][0]}</b></a></nav>`;
   document.title = p === "home" ? ME.name : `${PAGES[p][0]}, ${ME.name}`;
   $$("#nav a,#fnav a").forEach(l => { const h = l.hash.slice(1); h === p || (KIDS.includes(p) && h === "work" && l.closest("#nav")) ? l.setAttribute("aria-current", h === p ? "page" : "true") : l.removeAttribute("aria-current") });
   menu(false); if ($("#ask").open) $("#ask").close();
@@ -381,7 +485,7 @@ $("#skip").onclick = () => $("#main").focus();
 const ask = $("#ask"), q = $("#q"); let sel = 0, hits = [];
 const go = p => () => { ask.close(); location.hash === "#" + p ? scrollTo(0, 0) : location.hash = p };
 const CMDS = [...ORDER.map(p => ({ t: PAGES[p][0], d: "Open page", w: `open go to ${p} ${PAGES[p][0]}`, f: go(p) })),
-  ...Object.keys(COLOURS).map(c => ({ t: `Colour ${c}`, d: "Change site colour", w: `colour color theme ${c}`, f: () => { paint(c); ask.close(); toast(`Colour changed to ${c}`) } })),
+  ...Object.keys(COLOURS).map(c => ({ t: `Colour ${c}`, d: "Change kit colour", w: `colour color kit theme ${c}`, f: () => { paint(c); ask.close(); toast(`Kit changed to ${c}`) } })),
   { t: "Copy phone number", d: "Contact", w: "copy phone number contact", f: () => copy(ME.phone, "Phone number copied") },
   { t: "Copy email", d: "Contact", w: "copy email address contact", f: () => copy(ME.email, "Email copied") }];
 const ANS = [
@@ -389,7 +493,7 @@ const ANS = [
   [/study|universit|degree|programme|course|school|education/, () => `Kingston studies the ${ME.programme} at ${ME.university}.`, "education"],
   [/vlan|network|router|switch|lan\b/, () => "Kingston can set up inter-VLAN routing. Send a ping through the example network.", "vlan"],
   [/mole?\b|chem|java|calculator/, () => "Kingston wrote a mole calculator in Java to check chemistry calculations.", "mole"],
-  [/sport|football|badminton|basketball|pickleball/, () => "Football is the main one, plus pickleball, badminton and basketball.", "qualities"],
+  [/sport|hobb|activit|football|badminton|basketball|pickleball/, () => "Football is the main one, plus pickleball, badminton and basketball.", "sports"],
   [/game|ukm|python/, () => "Kingston made Guess the Number alone, in Python, for a UKM entry requirement.", "game"],
   [/hackathon|cook|pitch|slide|deck|canva/, () => "Kingston designed the pitch deck for Cook.GPT at UMHackathon 2026.", "cookgpt"],
   [/steppulse|step pulse|health|app\b|figma/, () => "StepPulse is a seven-screen health app design, made as a group project in Figma.", "steppulse"],
@@ -415,6 +519,6 @@ $("#hits").onclick = e => { const b = e.target.closest("button"); if (b) hits[b.
 q.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); hits[sel]?.f() } else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; draw() } };
 addEventListener("keydown", e => { if (((e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) || (e.key === "k" && (e.ctrlKey || e.metaKey))) && !ask.open) { e.preventDefault(); openAsk() } if (e.key === "Escape") menu(false) });
 
-paint(store.get("kns-colour2") || "sky");
+paint(store.get("kns-kit") || "yellow");
 addEventListener("hashchange", route); route();
 }
