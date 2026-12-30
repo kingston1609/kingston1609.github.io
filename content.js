@@ -19,7 +19,7 @@ const ME = {
 /* Academic history, newest first. "years" may stay empty. */
 const SCHOOLS = [
   { stage: "Degree", years: "", now: "Current study", place: ME.university, course: `${ME.programme} (BITC)`, big: "", bigLabel: "",
-    subjects: [["Local Area Network", "Inter-VLAN routing", "vlan"], ["Human Computer Interaction", "StepPulse app design", "steppulse"]] },
+    subjects: [["Workshop I", "SAFEMS, a C++ and MySQL system", "workshop"], ["Object Oriented Programming (OOP)", "Member discounts in Java", "oop"], ["Graphic Visualization and Computational Modelling (GVCM)", "Honest and misleading charts", "gvcm"], ["Local Area Network", "Inter-VLAN routing", "vlan"], ["Human Computer Interaction", "StepPulse app design", "steppulse"]] },
   { stage: "Foundation", years: "Batch 2024/2025", now: "Completed", place: "Kolej Matrikulasi Negeri Sembilan (KMNS)", course: "Matriculation programme", big: "3.75", bigLabel: "PNGK (CGPA)",
     subjects: [["Chemistry", "Mole calculator in Java", "mole"], ["Physics", "Projectile motion demo", "lab"], ["Mathematics", "Quadratic grapher demo", "lab"], ["English", "Writing checker demo", "lab"]] },
 ];
@@ -34,10 +34,13 @@ const JOB = {
 };
 
 const SKILLS = [
-  ["Programming", "Confident with complex coding tasks, from a Java calculator to a Python game I made alone"],
+  ["Programming", "Confident with complex coding tasks, from a C++ event system to a Python game I made alone"],
+  ["Databases", "Eight linked MySQL tables behind SAFEMS, my Workshop I project"],
   ["Networking", "Inter-VLAN routing, learned in my Local Area Network subject"],
+  ["Reading charts", "Spotting graphs that mislead, learned in my GVCM labs"],
   ["GitHub", "I use it to keep my code and show proof of my work"],
   ["Customer service and sales", "From working at ALL IT in Digital Mall, Petaling Jaya"],
   ["Interface design", "I designed StepPulse, a seven-screen health app, in Figma"],
   ["Presentation design", "Pitch deck for Cook.GPT at UMHackathon 2026, made in Canva"],
+  ["Report writing", "Documented the rules, design and code of SAFEMS in a full project report"],
 ];

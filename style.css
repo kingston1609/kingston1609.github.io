@@ -228,3 +228,13 @@ footer{border-top:10px solid var(--field)}#fnav{gap:4px 26px}#fnav a{gap:9px;tex
 .courts a:before{inset:36% 0 0;background:linear-gradient(transparent,var(--s) 42%)}
 @media(max-width:1000px){.kick>.court{-webkit-mask-image:linear-gradient(transparent 250px,#000 340px);mask-image:linear-gradient(transparent 250px,#000 340px)}}
 @media(max-width:720px){.intro .court{-webkit-mask-image:linear-gradient(transparent 58%,#000 74%);mask-image:linear-gradient(transparent 58%,#000 74%)}}
+
+/* subject pages */
+.dia{width:100%;max-width:600px;margin-inline:auto;display:block}.dia text{font:17px Barlow,"Segoe UI",sans-serif;text-anchor:middle;fill:var(--ink)}.dia .b{font-weight:600;font-size:18px}.dia .l{text-anchor:start}.dl{stroke:var(--ink);stroke-width:2.5;fill:none}
+.plot .t{text-anchor:start;font-weight:600;fill:var(--ink)}.plot .e,.pic .e{text-anchor:end}.plot .v{font-weight:600;fill:var(--ink)}.plot#gp{padding:20px}.ch text{font:16px Barlow,sans-serif;text-anchor:middle;fill:var(--ink)}.ch .e{text-anchor:end}.ch .t{text-anchor:start}
+.pp2{background:#fff;border-radius:14px;padding:22px}.wk.saf .dk{padding:34px 34px 34px 0}
+.evs{display:grid;gap:18px}.evs fieldset{border:0;border-top:2px solid var(--ink);margin:0;padding:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.evs legend{font:700 22px/1.2 var(--head);padding:0 10px 0 0}.evs select{padding-inline:10px}
+.tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.tb th,.tb td{text-align:left;padding:10px 6px;border-bottom:1px solid #d9c98a}.tb th{font-weight:600;border-bottom:2px solid var(--ink)}.tb td:nth-child(2){font-weight:600}
+.con{background:#070d0a;border:2px solid #4a5a52;min-height:0}
+.prin.jud li{grid-template-columns:170px minmax(0,1fr)}.jd{display:inline-block;font:600 17px/1.3 Barlow,sans-serif;border-radius:8px;padding:5px 13px;border:1.5px solid var(--ink)}.jG{background:#c9f0d3}.jB{background:#fff}.jM{background:#ffd3cd}
+@media(max-width:1000px){.wk.saf .dk{padding:0 24px 28px}}@media(max-width:720px){.prin.jud li{grid-template-columns:minmax(0,1fr)}}

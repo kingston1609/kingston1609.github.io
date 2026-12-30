@@ -7,7 +7,7 @@ const tel = () => ME.phone ? `<a href="tel:${esc(ME.phoneLink)}">${esc(ME.phone)
 const facts = rows => `<dl class="facts">${rows.filter(r => r[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} }, del(k) { try { localStorage.removeItem(k) } catch {} } };
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
-const KIDS = ["cookgpt", "game", "vlan", "mole", "steppulse", "lab"];
+const KIDS = ["cookgpt", "game", "workshop", "oop", "gvcm", "vlan", "mole", "steppulse", "lab"];
 let timer;
 
 /* ---------- StepPulse screens ---------- */
@@ -47,6 +47,18 @@ const ART = {
   code: `<svg viewBox="0 0 400 220" role="img" aria-label="A code window showing moles equals mass divided by molar mass"><rect x="20" y="16" width="360" height="188" rx="14" fill="var(--ink)"/><circle cx="46" cy="40" r="6" fill="#ff5a4d"/><circle cx="66" cy="40" r="6" fill="#ffcf3f"/><circle cx="86" cy="40" r="6" fill="#6cc5f5"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="19"><text x="44" y="92" fill="#cbc6d0">mass = 36.03</text><text x="44" y="124" fill="#cbc6d0">molarMass = 18.015</text><text x="44" y="164" fill="#ffcf3f">moles = mass / molarMass</text></g></svg>`,
   same: `<svg viewBox="0 0 400 220" role="img" aria-label="Three StepPulse screens side by side"><image href="img/steps.png" x="24" y="14" width="106"/><image href="img/stress.png" x="147" y="14" width="106"/><image href="img/calories.png" x="270" y="14" width="106"/></svg>`,
 };
+/* boxes joined by lines, for the class diagram and the database tables */
+const boxes = (h, label, lines, list) => `<svg viewBox="0 0 560 ${h}" class="dia" role="img" aria-label="${label}">${lines}${list.map(([x, y, w, t, s, f]) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${s ? 58 : 44}" rx="8" fill="${f || "#fff"}" stroke="var(--ink)" stroke-width="2.5"/><text x="${w / 2}" y="${s ? 25 : 28}" class="b">${t}</text>${s ? `<text x="${w / 2}" y="46">${s}</text>` : ""}</g>`).join("")}</svg>`;
+const CLASSES = () => boxes(400, "Class diagram. The main program uses CustomerController, which manages a Customer. Customer extends Membership and buys lunchboxes and tumblers.",
+  `<path d="M280 62V108M280 166V212M155 241H222M250 270V300H130V334M310 270V300H430V334" class="dl"/><path d="M140 241l15-9v18z" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><text x="292" y="194" class="l">manages</text><text x="188" y="230">extends</text><text x="280" y="320">buys</text>`,
+  [[165, 4, 230, "MyBubbleWareMain", "view", "#cfe6ff"], [170, 108, 220, "CustomerController", "controller", "#ffd9c4"], [222, 212, 116, "Customer", "model"], [4, 212, 136, "Membership", "model"], [55, 334, 150, "Lunchbox", "model"], [355, 334, 150, "Tumbler", "model"]]);
+const TABLES = () => boxes(380, "Database tables. A faculty has team managers and athletes. A sport has events. Registration links athletes to events, and each registration can have one result. Points settings stand alone.",
+  `<path d="M200 48H130V96M260 70V118M260 162V210M460 70V118M460 162V190H330V210M280 254V302" class="dl"/>`,
+  [[190, 26, 140, "faculty", "", "var(--field)"], [390, 26, 140, "sport", "", "var(--field)"], [30, 96, 145, "user_account"], [195, 118, 130, "athlete"], [390, 118, 140, "sport_event"], [205, 210, 150, "registration", "", "#cfe6ff"], [205, 302, 150, "event_result", "", "#cfe6ff"], [395, 302, 150, "points_setting"]]);
+const FAC = ["FTMK", "FTKE", "FTKM", "FTKEK", "FTKIP", "FPTT"], SAF = [["100m Sprint (Men)", ["FTKE", "FTMK", "FTKM"]], ["100m Sprint (Women)", ["FTMK", "FTKM", "FTKE"]], ["Futsal (Men)", ["FTMK", "FTKE", "FTKM"]]], PTS = [10, 7, 5];
+const SHOP = [["Shop A", 52], ["Shop B", 55], ["Shop C", 58]];
+const CHART = s => { const H = 330, y = v => H - 44 - (v - s) / (60 - s) * (H - 84), st = s > 40 ? 5 : s > 20 ? 10 : 20, tk = [s]; for (let v = Math.ceil((s + .01) / st) * st; v <= 60; v += st) if (y(s) - y(v) > 20) tk.push(v);
+  return `<svg class="ch" viewBox="0 0 460 ${H}" role="img" aria-label="Bar chart of customers per day with an axis that starts at ${s}. ${SHOP.map(b => `${b[0]} ${b[1]}`).join(", ")}."><text x="50" y="20" class="t">Customers per day</text>${tk.map(v => `<path d="M50 ${y(v)}H450" stroke="var(--line)"/><text x="42" y="${y(v) + 5}" class="e">${v}</text>`).join("")}${SHOP.map(([n, v], i) => { const x = 92 + i * 128, h = y(s) - y(v); return `<path d="M${x} ${y(s)}v${4 - h}q0-4 4-4h60q4 0 4 4v${h - 4}z" fill="var(--blue)"><title>${n}: ${v}</title></path><text x="${x + 34}" y="${y(v) - 8}" class="v">${v}</text><text x="${x + 34}" y="${H - 18}">${n}</text>` }).join("")}<path d="M50 ${y(s)}H450" stroke="var(--ink)" stroke-width="2.5"/></svg>` };
 const DECK = [["01", "title"], ["03", "our solution in four steps"], ["04", "identify, rescue, quantify and gamify"], ["08", "quality and risk"], ["09", "impact and feasibility"], ["11", "closing"]];
 const QUAL = [
   ["Good with people", "I know how to talk to customers.", "At ALL IT in Digital Mall, Petaling Jaya, I learned how to communicate with customers and built up my sales skills.", "talk", "experience", "See my work experience"],
@@ -75,6 +87,11 @@ const ICON = {
   map: `<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2.5" y="16" width="6" height="5" rx="1"/><rect x="15.5" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5.5 16v-4h13v4"/>`,
   play: `<path d="M7 7h10a5 5 0 0 1 4.8 6.5l-1 3a2.2 2.2 0 0 1-3.8.6L15 15H9l-2 2.1a2.2 2.2 0 0 1-3.8-.6l-1-3A5 5 0 0 1 7 7zM7.5 9.5v3M6 11h3M16.5 11h.01"/>`,
 };
+Object.assign(ICON, {
+  db: `<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>`,
+  blocks: `<rect x="7" y="3" width="10" height="7" rx="1"/><rect x="2.5" y="15" width="8" height="6" rx="1"/><rect x="13.5" y="15" width="8" height="6" rx="1"/><path d="M12 10v2.5M6.5 15v-2.5h11V15"/>`,
+  bars: `<path d="M3 21h18M6 21v-7h3v7M11 21V9h3v12M16 21V4h3v17"/>`,
+});
 const icon = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const SURF = { foot: "#17753f", pick: "#1c57a0", bad: "#0b6467", bask: "#ad4a1c" };
 const LINES = {
@@ -119,7 +136,7 @@ const SPORTS = {
 };
 let sport = "foot", cur = "home";
 /* surface, badge and cable colour of each page header */
-const LOOK = { about: ["foot", "me", 0], education: ["pick", "cap", 0], experience: ["bask", "bag", 2], work: ["foot", "star", 1], cookgpt: ["bask", "slide", 0], game: ["pick", "play", 1], vlan: ["bad", "net", 0], mole: ["pick", "flask", 1], steppulse: ["bad", "pen", 1], lab: ["bask", "lab", 2], sports: ["foot", "ball", 0], qualities: ["bad", "star", 0], contact: ["pick", "chat", 1], design: ["foot", "map", 2] };
+const LOOK = { about: ["foot", "me", 0], education: ["pick", "cap", 0], experience: ["bask", "bag", 2], work: ["foot", "star", 1], cookgpt: ["bask", "slide", 0], game: ["pick", "play", 1], workshop: ["foot", "db", 1], oop: ["pick", "blocks", 0], gvcm: ["bask", "bars", 2], vlan: ["bad", "net", 0], mole: ["pick", "flask", 1], steppulse: ["bad", "pen", 1], lab: ["bask", "lab", 2], sports: ["foot", "ball", 0], qualities: ["bad", "star", 0], contact: ["pick", "chat", 1], design: ["foot", "map", 2] };
 
 /* ---------- pages ---------- */
 const intro = (h, p, kid) => { const [k, ic, w] = LOOK[cur]; return `<section class="band intro s-${k}">${court(k)}<svg class="lead-in" viewBox="0 0 420 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M150 130C260 130 230 226 330 214S390 120 430 110" stroke="#0a120e" stroke-opacity=".35" stroke-width="13" transform="translate(4 9)"/><path d="M150 130C260 130 230 226 330 214S390 120 430 110" stroke="${WIRES[w]}" stroke-width="11"/></svg><span class="badge">${icon(ic)}</span><div>${kid ? `<nav class="crumb" aria-label="Breadcrumb"><a href="#work">Work</a> / ${h}</nav>` : ""}<h1 tabindex="-1">${h}</h1><p class="lead"><span>${p}</span></p></div></section>` };
@@ -167,6 +184,9 @@ work: ["Work", () => intro("Work", "Projects from university, matriculation and 
 <div class="works" aria-live="polite">
 <a class="wk big s-pick" data-k="hack" href="#cookgpt"><div class="tx"><h2>Cook.GPT</h2><p>A prototype that turns a fridge photo into meal ideas. I designed the pitch deck for our team of four.</p><p class="meta">Team project, UMHackathon 2026</p><p class="row"><span class="btn">See the project</span></p></div><div class="dk"><img src="img/deck-03.jpg" alt="Cook.GPT slide showing the solution in four steps"></div></a>
 <a class="wk big ukm s-bask" data-k="hack" href="#game"><div class="tx"><h2>Guess the Number</h2><p>A Python game I made alone to meet an entry requirement for UKM.</p><p class="meta">Solo project, June 2025</p><p class="row"><span class="btn">Play the game</span></p></div><div class="dk"><img src="img/game-win.jpg" alt="Guess the Number game after a win" width="900" height="990"></div></a>
+<a class="wk big saf s-foot" data-k="uni" href="#workshop"><div class="tx"><h2>SAFEMS</h2><p>A C++ and MySQL system that manages a sports event between faculties and works out the champion.</p><p class="meta">Workshop I, UTeM</p><p class="row"><span class="btn">See the project</span></p></div><div class="dk"><div class="pp2">${TABLES()}</div></div></a>
+<a class="wk w3" data-k="uni" href="#oop"><div class="pic">${CLASSES()}</div><div class="tx"><h2>OOP in Java</h2><p>Six classes that work out member discounts in a shop.</p><p class="meta">Object Oriented Programming, UTeM</p></div></a>
+<a class="wk w3" data-k="uni" href="#gvcm"><div class="pic">${CHART(45)}</div><div class="tx"><h2>Honest charts</h2><p>Spotting charts that mislead, and redrawing one properly.</p><p class="meta">Graphic Visualization and Computational Modelling, UTeM</p></div></a>
 <a class="wk w3" data-k="uni" href="#vlan"><div class="pic">${NET(false).replace('id="pk"', "")}</div><div class="tx"><h2>Inter-VLAN routing</h2><p>Joining two separate networks through one router.</p><p class="meta">Local Area Network, UTeM</p></div></a>
 <a class="wk w3" data-k="mat" href="#mole"><div class="pic">${MOL}</div><div class="tx"><h2>Mole calculator</h2><p>A Java program that proves chemistry calculations.</p><p class="meta">Chemistry, Java</p></div></a>
 <a class="wk w3" data-k="uni" href="#steppulse"><div class="pic"><div class="phones">${shots("steps", "dashboard", "calories")}</div></div><div class="tx"><h2>StepPulse</h2><p>A seven-screen health app I designed in Figma.</p><p class="meta">Group project, Human Computer Interaction, UTeM</p></div></a>
@@ -196,6 +216,48 @@ game: ["Guess the Number", () => intro("Guess the Number", "Find the secret numb
         st.session_state.ai_high = min(
             st.session_state.ai_high, guess - 1)</pre><p style="margin-top:16px">After each wrong guess, the computer throws away every number that can no longer be right. The range gets smaller, so the next guess has a better chance.</p></div></div></section>`],
 
+workshop: ["Workshop I", () => intro("Workshop&nbsp;I: SAFEMS", "A C++ and MySQL system that runs a university sports event, from registration to the final standings.", 1) + `
+<section class="band"><div class="two topal"><div><h2>The problem</h2><p class="lead">Sukan Antara Fakulti is the sports event between faculties at UTeM. It is run with online forms, spreadsheets and WhatsApp.</p><ul class="ticks"><li>Two events can be booked at the same place and time.</li><li>An athlete can be registered twice, or for the wrong category.</li><li>Points are added by hand, so mistakes are easy to make.</li></ul></div>
+<div><h2 style="margin-bottom:20px">About the project</h2>${facts([["Full name", "Sukan Antara Fakulti Event Management System"], ["Subject", "Workshop I, UTeM"], ["Built with", "C++17 in Visual Studio 2022"], ["Database", "MySQL in XAMPP, eight tables"], ["Users", "Administrator and Team Manager"], ["Modules", "Login, faculty and athletes, scheduling, registration, results, reports"], ["Rules", "44 business rules, each one traced to the code"]])}</div></div></section>
+<section class="band tint"><div class="two topal"><div><h2>Work out the champion</h2><p style="margin:12px 0 20px">Choose who came first, second and third. The points are 10, 7 and 5. A tie is broken by gold medals, then silver.</p>
+<div class="evs">${SAF.map((e, i) => `<fieldset><legend>${e[0]}</legend>${["1st", "2nd", "3rd"].map((p, j) => `<div><label for="e${i}${j}">${p}</label><select id="e${i}${j}">${FAC.map(f => `<option${f === e[1][j] ? " selected" : ""}>${f}</option>`).join("")}</select></div>`).join("")}</fieldset>`).join("")}</div><p class="err" id="ee" role="alert"></p><div class="row"><button class="btn alt" id="er">Reset results</button></div></div>
+<div class="panel wide"><div id="eo" aria-live="polite"></div><p class="small">This web version uses sample results and was made for this portfolio. SAFEMS itself is a console program.</p></div></div></section>
+<section class="band"><div class="two"><div>${TABLES()}</div><div><h2>Eight tables, no repeats</h2><p class="lead">I normalised the data to third normal form, so each fact is stored in one place.</p><p style="margin-top:16px">Registration sits in the middle because one athlete can join many events, and one event has many athletes.</p></div></div></section>
+<section class="band rack"><div class="two"><div><h2>It stops mistakes early</h2><p class="lead">When a booking clashes, SAFEMS explains why and saves nothing.</p></div><pre class="con">Venue : Sports Hall A
+Start : 11:00
+End   : 13:00
+
+[!] Venue clash: Sports Hall A is already booked
+    for "Badminton Singles (Men)"
+    from 10:00 to 12:00.
+[!] Event not saved. Please choose another
+    venue or time.</pre></div></section>
+<section class="band"><ul class="reasons" style="margin-top:0!important"><li><h3>All or nothing</h3><p>Results are saved in one transaction. If one line fails, the whole event is undone.</p></li><li><h3>Always up to date</h3><p>Points and ranks are never stored. The program works them out from the results every time.</p></li><li><h3>Safer logins</h3><p>Passwords are stored as SHA-256 hashes, and a user gets three tries before returning to the menu.</p></li></ul></section>`],
+
+oop: ["OOP in Java", () => intro("Object Oriented Programming", "I practised OOP in Java by working through BubbleWare, a lab exercise about a shop with member discounts.", 1) + `
+<section class="band"><div class="two"><div>${CLASSES()}</div><div><h2>Six classes, one job each</h2><p class="lead">The controller acts as the cashier. It asks the customer for their membership and items, then works out the price.</p><p style="margin-top:16px">I learned to read a UML diagram like this one and turn every box into a Java class.</p></div></div></section>
+<section class="band tint"><div class="two topal"><div><h2>Be the customer</h2><p style="margin:12px 0 18px">Two lunchboxes cost RM 90 and two tumblers cost RM 45. You pay with RM 200.</p><div class="fields"><button class="tog" id="om" role="switch" aria-checked="true"><i></i>Member</button>${range("oy", "Years as a member", 2, 0, 15, " years")}</div><p class="small" style="margin-top:18px">This web version follows the discount table from the lab. It was made for this portfolio.</p></div>
+<div class="panel wide"><div id="oo" aria-live="polite"></div></div></div></section>
+<section class="band"><div class="two topal"><div><h2>The rule in Java</h2><p class="lead">First ask if the customer is a member. Only then look at the years.</p><p style="margin-top:16px">The order matters. Someone who is not a member pays full price, even with 15 years typed in.</p><p class="small" style="margin-top:18px">Example code from my study notes.</p></div><pre>int discount = 0;
+if (customer.isMembership()) {
+    int year = customer.getYear();
+    if (year &lt; 5) {
+        discount = 10;
+    } else if (year &lt;= 10) {
+        discount = 20;
+    } else {
+        discount = 30;
+    }
+}
+return total * (100 - discount) / 100.0;</pre></div></section>
+<section class="band" style="padding-top:0"><div><h2>What I practised</h2></div><ul class="reasons"><li><h3>Encapsulation</h3><p>Fields are private. Other classes use getters and setters, so nothing is changed by accident.</p></li><li><h3>Inheritance</h3><p>Customer extends Membership, so it gets the member status and years without writing them again.</p></li><li><h3>Model, view, controller</h3><p>Data, decisions and output live in separate packages, which makes the code easier to change.</p></li></ul></section>`],
+
+gvcm: ["GVCM", () => intro("GVCM", "Graphic Visualization and Computational Modelling. I learned to tell a good chart from one that misleads.", 1) + `
+<section class="band"><div class="two"><div><h2>Bend the truth</h2><p style="margin:12px 0 18px">Move the start of the axis and watch the bars. The numbers never change, but the story does.</p><div class="fields">${range("ga1", "Axis starts at", 45, 0, 50, "")}</div><div class="row"><button class="btn" id="gz">Start at zero</button></div><div id="gv" style="margin-top:24px" aria-live="polite"></div><p class="small" style="margin-top:14px">Sample numbers, made for this portfolio.</p></div><div class="plot line" id="gp"></div></div></section>
+<section class="band tint"><div><h2>Good, bad or misleading</h2><p class="lead">In the labs I judged charts that had really been published, and explained what was wrong with each.</p>
+<ul class="prin jud">${[["Good", "A jobs chart with each line named at its end, so you do not need a key."], ["Bad", "A chart with 51 colours. Nobody can match that many colours to a key."], ["Misleading", "Income bars that start at $50,000, so small gaps look huge."], ["Misleading", "A pie chart whose slices add up to 193%."], ["Misleading", "Daily cases with the dates out of order, so the numbers seem to fall."], ["Misleading", "A chart of gun deaths drawn upside down, so a rise looks like a drop."]].map(x => `<li><h3><span class="jd j${x[0][0]}">${x[0]}</span></h3><p>${x[1]}</p></li>`).join("")}</ul></div></section>
+<section class="band"><div class="two topal"><div><h2>How I fixed one</h2><p class="lead">For Lab 1 I redrew the upside-down chart so that it tells the truth.</p></div><ul class="ticks" style="margin-top:0"><li>Zero sits at the bottom, so up means more.</li><li>One clear line replaces the filled shape.</li><li>The title says what is counted: firearm murders per year.</li><li>A dashed line marks 2005, when the law changed.</li></ul></div></section>`],
+
 vlan: ["Inter-VLAN routing", () => intro("Inter-VLAN routing", "VLANs split one switch into separate networks. A router lets those networks talk to each other.", 1) + `
 <section class="band"><div class="two lab1"><div>${NET()}</div><div><h2>Send a ping</h2><p style="margin:12px 0 18px">PC-A is in VLAN 10 and PC-B is in VLAN 20. Turn something off and see where the ping stops.</p>
 <div class="sws"><button class="tog" id="tr" role="switch" aria-checked="true"><i></i>Trunk link between S1 and R1</button><button class="tog" id="ro" role="switch" aria-checked="true"><i></i>VLAN 20 gateway on R1</button></div>
@@ -217,7 +279,8 @@ interface fa0/2
  switchport access vlan 20
 interface g0/1
  switchport mode trunk</pre></div></div><p class="small" style="margin-top:18px">This network and its addresses are an illustration made for this portfolio, not a copy of my lab work.</p></div></section>
-<section class="band"><ul class="reasons" style="margin-top:0!important"><li><h3>Why use VLANs</h3><p>They keep groups apart on the same switch, so traffic stays where it belongs.</p></li><li><h3>Why use a trunk</h3><p>One cable carries both VLANs. A tag on each frame says which VLAN it came from.</p></li><li><h3>Why use a router</h3><p>Each VLAN is its own network, so moving between them needs a gateway in each one.</p></li></ul></section>`],
+<section class="band"><div class="two topal"><div><h2>Our group LAN project</h2><p class="lead">In class my group is building a company network in GNS3, with one router, three switches and a Debian server.</p><p style="margin-top:16px">The server gives out addresses, turns names into addresses and hosts a small website that staff can open.</p></div>${facts([["Student", "VLAN 10, room for 500 devices"], ["Staff", "VLAN 20, room for 100 devices"], ["IT", "VLAN 30, room for 30 devices"], ["Management", "VLAN 99, for the switches"], ["Services", "DHCP, DNS, web (Apache) and TFTP backup"], ["Protection", "Port security and a spare link with spanning tree"]])}</div></section>
+<section class="band" style="padding-top:0"><ul class="reasons" style="margin-top:0!important"><li><h3>Why use VLANs</h3><p>They keep groups apart on the same switch, so traffic stays where it belongs.</p></li><li><h3>Why use a trunk</h3><p>One cable carries both VLANs. A tag on each frame says which VLAN it came from.</p></li><li><h3>Why use a router</h3><p>Each VLAN is its own network, so moving between them needs a gateway in each one.</p></li></ul></section>`],
 
 mole: ["Mole calculator", () => intro("Mole calculator", "I wrote a mole calculator in Java to prove my chemistry calculations. This web version shows the idea.", 1) + `
 <section class="band"><div class="two topal"><div><h2 style="margin-bottom:20px">Try it</h2><div class="fields"><div><label for="mf">Chemical formula</label><input type="text" id="mf" value="H2O" autocomplete="off" spellcheck="false"></div>
@@ -265,7 +328,7 @@ contact: ["Contact", () => intro("Contact me", "For internships, projects or a q
 <div><button class="btn">Prepare message</button><p class="small" style="margin-top:10px">This prepares the message for you to send from your own ${ME.email ? "email" : "phone"}.</p></div></form><div id="out" tabindex="-1" hidden></div></div></div></section>`],
 
 design: ["Design notes", () => intro("Design notes", "How this site puts Human Computer Interaction ideas into practice.") + `
-<section class="band"><div><h2>How it is organised</h2><p class="lead">Fifteen pages, never more than two levels below Home. The menu holds the eight main pages and the footer lists them all.</p>
+<section class="band"><div><h2>How it is organised</h2><p class="lead">Eighteen pages, never more than two levels below Home. The menu holds the eight main pages and the footer lists them all.</p>
 <div class="map"><a class="root" href="#home">Home</a><ul>${[["about"], ["education"], ["experience"], ["work", KIDS], ["sports"], ["qualities"], ["contact"], ["design"]].map(([p, c]) => `<li><a href="#${p}">${PAGES[p][0]}</a>${c ? `<ul>${c.map(k => `<li><a href="#${k}">${PAGES[k][0]}</a></li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></div></div></section>
 <section class="band" style="padding-top:0"><div><h2>Colour and type</h2><div class="pal"><div class="s-foot"><b>Pitch</b>Football</div><div class="s-pick"><b>Court blue</b>Pickleball</div><div class="s-bad"><b>Court teal</b>Badminton</div><div class="s-bask"><b>Hardwood</b>Basketball</div><div style="background:var(--field)"><b>Kit</b>Main buttons and highlights. You can change it.</div><div style="background:var(--ink);color:#fff"><b>Rack</b>Text and network equipment</div></div>
 <div class="type"><div><p class="a">Barlow Condensed</p><p>For headings. Tall and narrow, like the lettering on a jersey or an equipment label.</p></div><div><p class="b">Barlow</p><p>For reading. The wider version of the same family, at 17 pixels with generous line spacing.</p></div></div></div></section>
@@ -389,6 +452,22 @@ const RUN = {
     $("#gf").onsubmit = e => { e.preventDefault(); if (over) return; const v = $("#gn").value.trim(), good = /^\d{1,3}$/.test(v) && +v >= 1 && +v <= 100; $("#ge").textContent = good ? "" : "Enter a whole number from 1 to 100."; $("#gn").setAttribute("aria-invalid", !good); if (good) { guess(+v, "You"); $("#gn").value = "" } $("#gn").focus() };
     $("#gc").onclick = () => { if (!over) guess(R(lo, hi), "The computer") }; $("#gr").onclick = () => { start(); $("#gn").focus() }; start();
   },
+  workshop() {
+    const S = $$(".evs select"), go = () => { const f = Object.fromEntries(FAC.map(n => [n, [0, 0, 0]])), t = S.slice(6).map(x => x.value), dup = new Set(t).size < 3; S.forEach((x, i) => { f[x.value][0] += PTS[i % 3]; if (i % 3 < 2) f[x.value][1 + i % 3]++; x.setAttribute("aria-invalid", dup && i > 5) });
+      $("#ee").textContent = dup ? "A faculty has one futsal team, so it can only take one place." : ""; if (dup) { $("#eo").innerHTML = "<p>Fix the futsal results to see the standings.</p>"; return }
+      const cmp = (a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || b[1][2] - a[1][2], L = Object.entries(f).sort(cmp); let k = 0; const R = L.map((x, i) => k = i && !cmp(L[i - 1], x) ? k : i + 1), top = L.filter((x, i) => R[i] === 1).map(x => x[0]);
+      $("#eo").innerHTML = `<p class="ans">${top.join(" and ")} ${top.length > 1 ? "share the title" : "wins"}</p><table class="tb"><thead><tr><th>Rank</th><th>Faculty</th><th>Points</th><th>Gold</th><th>Silver</th></tr></thead><tbody>${L.map((x, i) => `<tr><td>${R[i]}</td><td>${x[0]}</td>${x[1].map(n => `<td>${n}</td>`).join("")}</tr>`).join("")}</tbody></table>` };
+    S.forEach(x => x.onchange = go); $("#er").onclick = () => { S.forEach((x, i) => x.value = SAF[Math.floor(i / 3)][1][i % 3]); go() }; go();
+  },
+  oop() {
+    const m = $("#om"), y = $("#oy"), rm = n => "RM " + n.toFixed(2), go = () => { const on = m.getAttribute("aria-checked") === "true", v = +y.value; $("#oyo").textContent = v + (v === 1 ? " year" : " years"); const t = !on ? 0 : v < 5 ? 1 : v <= 10 ? 2 : 3, l = 90 * (100 - t * 10) / 100, u = 45 * (100 - t * 5) / 100;
+      $("#oo").innerHTML = `<p class="ans">${rm(200 - l - u)} change</p>${facts([["Lunchboxes", `${t * 10}% off, ${rm(l)}`], ["Tumblers", `${t * 5}% off, ${rm(u)}`], ["Total", rm(l + u)], ["Why", ["Not a member, so there is no discount.", "Member for under 5 years.", "Member for 5 to 10 years.", "Member for over 10 years."][t]]])}` };
+    m.onclick = () => { m.setAttribute("aria-checked", m.getAttribute("aria-checked") !== "true"); go() }; y.oninput = go; go();
+  },
+  gvcm() {
+    const s = $("#ga1"), go = () => { const v = +s.value, k = (58 - v) / (52 - v); $("#ga1o").textContent = v; $("#gp").innerHTML = CHART(v); $("#gv").innerHTML = facts([["Really", "Shop C has 1.12 times as many as Shop A"], ["Looks like", `${fx(k, 2)} times as many`], ["Verdict", v ? k > 1.5 ? "Misleading" : "Slightly stretched" : "Honest. Bar length matches the number."]]) };
+    s.oninput = go; $("#gz").onclick = () => { s.value = 0; go() }; go();
+  },
   mole() {
     const go = () => { const f = $("#mf").value.trim(), k = $("#mk").value, v = val("mv"); let err = "", a;
       $$("#mp .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.m === f));
@@ -489,6 +568,10 @@ const CMDS = [...ORDER.map(p => ({ t: PAGES[p][0], d: "Open page", w: `open go t
   { t: "Copy phone number", d: "Contact", w: "copy phone number contact", f: () => copy(ME.phone, "Phone number copied") },
   { t: "Copy email", d: "Contact", w: "copy email address contact", f: () => copy(ME.email, "Email copied") }];
 const ANS = [
+  [/workshop|safems|mysql|database|sql/, () => "SAFEMS is Kingston's Workshop I project: a C++ and MySQL system for a sports event between faculties.", "workshop"],
+  [/oop|object|bubbleware|inherit|encapsul/, () => "Kingston practised Object Oriented Programming in Java with a shop discount program.", "oop"],
+  [/gvcm|graph|chart|visual|model/, () => "In Graphic Visualization and Computational Modelling, Kingston learned to spot and fix misleading charts.", "gvcm"],
+  [/subject/, () => "Subjects shown here are Workshop I, OOP, GVCM, Local Area Network and Human Computer Interaction.", "education"],
   [/matric|kmns|foundation|pngk|cgpa|result/, () => "Kingston completed matriculation at KMNS with a PNGK of 3.75.", "education"],
   [/study|universit|degree|programme|course|school|education/, () => `Kingston studies the ${ME.programme} at ${ME.university}.`, "education"],
   [/vlan|network|router|switch|lan\b/, () => "Kingston can set up inter-VLAN routing. Send a ping through the example network.", "vlan"],
@@ -500,7 +583,7 @@ const ANS = [
   [/physic|math|english|subnet|demo|quadratic/, () => "The Practice lab has four small working demos.", "lab"],
   [/job|company|all it|experience|sales|customer|worked/, () => "Kingston worked at ALL IT in Digital Mall, Petaling Jaya, from about May to August 2025.", "experience"],
   [/contact|phone|call|email|reach|hire/, () => `You can call ${ME.phone} or write to ${ME.email}.`, "contact"],
-  [/project|work|made|portfolio/, () => "Projects include Cook.GPT, a Python game, inter-VLAN routing, a mole calculator and StepPulse.", "work"],
+  [/project|work|made|portfolio/, () => "Projects include Cook.GPT, SAFEMS, a Python game, inter-VLAN routing, a mole calculator and StepPulse.", "work"],
   [/skill|good at|qualit|strength|github|cod/, () => "Coding, networking, customer service and sport.", "qualities"],
   [/hci|principle|design|font/, () => "The Design notes page explains the choices behind this site.", "design"],
   [/who|about|name|kingston/, () => `${ME.name} studies computer networking at UTeM.`, "about"]];
